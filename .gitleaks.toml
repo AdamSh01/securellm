@@ -1,0 +1,49 @@
+# Gitleaks configuration for SecureLLM Gateway.
+# Extends the bundled default ruleset with explicit high-signal patterns
+# for the secret types this project handles.
+title = "securellm gitleaks config"
+
+[extend]
+# Inherit the upstream default rules, then add/override with the rules below.
+useDefault = true
+
+[[rules]]
+id = "openai-api-key"
+description = "OpenAI API Key"
+regex = '''sk-(?:proj-)?[A-Za-z0-9_-]{20,}'''
+keywords = ["sk-"]
+
+[[rules]]
+id = "anthropic-api-key"
+description = "Anthropic API Key"
+regex = '''sk-ant-[A-Za-z0-9_-]{20,}'''
+keywords = ["sk-ant-"]
+
+[[rules]]
+id = "aws-access-key-id"
+description = "AWS Access Key ID"
+regex = '''\b(?:AKIA|ASIA)[0-9A-Z]{16}\b'''
+keywords = ["AKIA", "ASIA"]
+
+[[rules]]
+id = "github-token"
+description = "GitHub Token"
+regex = '''\bgh[pousr]_[0-9A-Za-z]{36,}\b'''
+keywords = ["ghp_", "gho_", "ghu_", "ghs_", "ghr_"]
+
+[[rules]]
+id = "jwt"
+description = "JSON Web Token"
+regex = '''\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b'''
+keywords = ["eyJ"]
+
+[allowlist]
+description = "Global allowlist for examples and placeholders"
+paths = [
+  '''\.env\.example$''',
+  '''(^|/)README\.md$''',
+  '''\.gitleaks\.toml$''',
+]
+regexes = [
+  '''replace-with-[A-Za-z0-9-]+''',
+]

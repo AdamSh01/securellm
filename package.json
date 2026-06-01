@@ -1,0 +1,37 @@
+{
+  "name": "securellm",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/src/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "seed:admin": "tsx scripts/seed-admin-key.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest",
+    "dotenv": "^16",
+    "express": "^4.21",
+    "ioredis": "^5",
+    "mongodb": "^6",
+    "ulid": "^2"
+  },
+  "devDependencies": {
+    "@types/express": "^4",
+    "@types/node": "^22",
+    "@types/supertest": "^6",
+    "@vitest/coverage-v8": "^2",
+    "supertest": "^7",
+    "tsx": "^4",
+    "typescript": "^5.6",
+    "vitest": "^2"
+  }
+}
